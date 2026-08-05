@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # The integration tests read story files from the entharion
+      # submodule, so it must be checked out. Deliberately not
+      # "recursive": entharion's own nested submodules (frotz,
+      # ztools, reform6, specs) are not needed by any test.
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      # "stable" is a moving branch, not a version tag: each run picks up
+      # the current stable toolchain, same as rustup on a dev machine.
+      # Dependabot will not (and should not) pin it.
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+
+      - run: cargo fmt --check
+
+      # --all-targets lints tests and benches, not just the lib and bin.
+      # -D warnings turns every lint into a failure so drift cannot pile up.
+      - run: cargo clippy --all-targets -- -D warnings
+
+      - run: cargo test
