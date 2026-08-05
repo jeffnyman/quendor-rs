@@ -8,7 +8,7 @@ fn main() -> ExitCode {
         return ExitCode::from(2);
     };
 
-    let _story: Vec<u8> = match std::fs::read(&path) {
+    let story: Vec<u8> = match std::fs::read(&path) {
         Ok(story) => story,
         Err(error) => {
             eprintln!("quendor: {path}: {error}");
@@ -16,6 +16,14 @@ fn main() -> ExitCode {
         }
     };
 
-    println!("loading {path}");
-    ExitCode::SUCCESS
+    match quendor::version(&story) {
+        Ok(version) => {
+            println!("{path}: version {version}");
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            eprintln!("quendor: {path}: {error}");
+            ExitCode::FAILURE
+        }
+    }
 }

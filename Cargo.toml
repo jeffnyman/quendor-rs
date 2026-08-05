@@ -6,6 +6,10 @@ license = "MIT"
 repository = "https://github.com/jeffnyman/quendor-rs"
 edition = "2024"
 
+[lib]
+name ="quendor"
+path = "src/lib.rs"
+
 [dependencies]
 
 [profile.release]
