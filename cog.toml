@@ -1,5 +1,9 @@
 # Cocogitto configuration: https://docs.cocogitto.io/config/
 
+# CI checks run against GitHub's synthetic "Merge X into Y" commit on
+# pull_request events; merge commit messages are not conventional.
+ignore_merge_commits = true
+
 [git_hooks.commit-msg]
 script = """#!/bin/sh
 set -e
