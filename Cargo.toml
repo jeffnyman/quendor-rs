@@ -1,0 +1,14 @@
+[package]
+name = "quendor"
+version = "0.1.0"
+description = "A specification-accurate Z-Machine interpreter"
+license = "MIT"
+repository = "https://github.com/jeffnyman/quendor-rs"
+edition = "2024"
+
+[dependencies]
+
+[profile.release]
+lto = true              # Enable Link-Time Optimization for extra performance
+codegen-units = 1       # Optimize across the whole crate, not 16 parallel chunks
+overflow-checks = true  # Catch accidental (non-wrapping) integer overflow even in release

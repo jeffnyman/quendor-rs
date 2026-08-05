@@ -1,0 +1,7 @@
+# Cocogitto configuration: https://docs.cocogitto.io/config/
+
+[git_hooks.commit-msg]
+script = """#!/bin/sh
+set -e
+cog verify --file $1
+"""

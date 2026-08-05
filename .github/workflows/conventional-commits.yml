@@ -1,0 +1,19 @@
+name: Conventional Commits
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Full history: cog check validates every commit, not just the newest.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: cocogitto/cocogitto-action@v4
+        with:
+          command: check
